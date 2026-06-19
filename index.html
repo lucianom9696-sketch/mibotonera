@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- El viewport correcto es la clave para que se adapte al tamaño real del celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mi Botonera Web</title>
+    <style>
+        /* Configuraciones globales para pantallas táctiles */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Quita el cuadro azul feo al tocar en celulares */
+        }
+        
+        body {
+            background-color: #121212; /* Un negro más puro, ideal para pantallas OLED */
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start; /* Alinea hacia arriba para dar más espacio */
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden; /* Evita que la pantalla se mueva hacia los lados */
+        }
+
+        h1 { 
+            font-size: 24px; 
+            margin: 10px 0 15px 0; 
+            text-align: center;
+        }
+
+        /* Botón de detener optimizado para el pulgar */
+        #btn-detener {
+            background-color: #e74c3c;
+            margin-bottom: 20px; 
+            padding: 16px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            cursor: pointer;
+            width: 100%;
+            max-width: 500px; /* Se estira a lo ancho en celulares, se frena en PC */
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        #btn-detener:active {
+            background-color: #c0392b;
+            transform: scale(0.98);
+        }
+
+        /* Cuadrícula adaptativa inteligente */
+        .grid-botonera {
+            display: grid;
+            /* En celulares pequeños muestra 2 columnas, en medianos 3, etc. */
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            padding-bottom: 30px;
+        }
+
+        /* Botones táctiles grandes y cómodos */
+        .btn-sonido {
+            background-color: #2f3542;
+            color: white;
+            border: 2px solid #3f4451;
+            padding: 30px 10px; /* Más altos para que sea fácil tocarlos */
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column; /* Pone el emoji arriba y el texto abajo si es largo */
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.05s; /* Animación ultra rápida para respuesta táctil instantánea */
+        }
+
+        /* Efecto visual al mantener el dedo presionado en la pantalla */
+        .btn-sonido:active {
+            transform: scale(0.92); /* Se hunde notablemente para dar feedback al usuario */
+            background-color: #2ed573; /* Se vuelve verde mientras se reproduce */
+            border-color: #2ed573;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔊 Mi Botonera</h1>
+
+    <button id="btn-detener">🛑 Detener Todo</button>
+
+    <div class="grid-botonera">
+        <!-- Puedes seguir sumando los botones que quieras aquí adentro -->
+        <button class="btn-sonido" data-sound="buenas.mp3"><span>👏</span> buenas</button>
+        <button class="btn-sonido" data-sound="despacito.mp3"><span>❌</span> despacito</button>
+        <button class="btn-sonido" data-sound="ponele voluntad.mp3"><span>😂</span> ponele voluntad</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
